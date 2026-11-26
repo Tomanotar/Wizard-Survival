@@ -467,6 +467,6 @@ A recurring challenge in Roblox development is the distinction between **raw ass
 
 *Built from the ground up. Refined through iteration.*
 
-**[▶ Play on Roblox](#) · [💬 Discord](#) · [📋 Roadmap](#)**
+**[▶ Play on Roblox](https://www.roblox.com/es/games/121152223798271/Wizard-Survival) · [📋 Roadmap](#roadmap)**
 
 </div>

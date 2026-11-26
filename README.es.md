@@ -474,6 +474,6 @@ Un desafío profesional recurrente en el desarrollo de Roblox es la distinción 
 
 *Construido desde cero. Refinado a través de la iteración.*
 
-**[▶ Jugar en Roblox](#) · [💬 Discord](#) · [📋 Roadmap](#)**
+**[▶ Jugar en Roblox](https://www.roblox.com/es/games/121152223798271/Wizard-Survival) · [📋 Roadmap](#roadmap)**
 
 </div>
