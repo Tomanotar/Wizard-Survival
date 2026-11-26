@@ -12,7 +12,7 @@
 [![Motor](https://img.shields.io/badge/Motor-Roblox%20Studio-red?style=for-the-badge&logo=roblox)](https://create.roblox.com)
 [![Lenguaje](https://img.shields.io/badge/Lenguaje-Luau-orange?style=for-the-badge)](https://luau-lang.org)
 [![Estado](https://img.shields.io/badge/Estado-Producción%20Activa-brightgreen?style=for-the-badge)](https://www.roblox.com)
-[![Visitas](https://img.shields.io/badge/Visitas-1.2K%2B-blue?style=for-the-badge)](https://www.roblox.com)
+[![Partidas desde anuncios](https://img.shields.io/badge/Partidas%20desde%20anuncios-3.2K%2B-blue?style=for-the-badge)](https://www.roblox.com)
 [![Plataforma](https://img.shields.io/badge/Plataforma-PC%20%7C%20Móvil-lightgrey?style=for-the-badge)](https://www.roblox.com)
 
 <br/><br/>
@@ -74,7 +74,7 @@ El objetivo de diseño es una **curva de poder no lineal**: el jugador siente pr
 
 ### Ciclo de Vida de un Hechizo: Separación de Autoridad y Renderizado
 
-La decisión arquitectónica central de *Wizard Survival* es una **separación estricta de autoridad**. Cada aspecto de la ejecución de un hechizo está dividido en dos dominios para eliminar la explotación del lag, prevenir desincronizaciones y garantizar equidad en todas las calidades de conexión.
+La decisión arquitectónica central de *Wizard Survival* es una **separación estricta de autoridad**. Cada aspecto de la ejecución de un hechizo está dividido en dos dominios para mantener el juego fluido y consistente en distintas calidades de conexión.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -86,8 +86,8 @@ La decisión arquitectónica central de *Wizard Survival* es una **separación e
 │    (clic / tecla)           │                                                │
 │         │                   │                                                │
 │ 2. Spawn inmediato de VFX   │ 3. RemoteEvent recibido                        │
-│    Mesh + estela de         │    Tipo de hechizo, origen y dirección         │
-│    partículas (predictivo,  │    validados contra lista blanca               │
+│    Mesh + estela de         │    Datos del hechizo procesados                │
+│    partículas (predictivo,  │    en el servidor                              │
 │    puramente cosmético)     │         │                                      │
 │         │                   │ 4. Cálculo de hitbox                           │
 │         │                   │    Álgebra espacial + matemática vectorial     │
@@ -95,7 +95,7 @@ La decisión arquitectónica central de *Wizard Survival* es una **separación e
 │         │                   │         │                                      │
 │         │                   │ 5. Aplicación de daño                          │
 │         │                   │    Humanoid:TakeDamage()                       │
-│         │                   │    Cooldowns + protección anti-exploit         │
+│         │                   │    Control de cooldowns                        │
 │         │                   │         │                                      │
 │ 7. VFX de impacto visual ◄──┼─── 6. Resultados despachados via              │
 │    Números de daño,         │        señal de ReplicatedStorage              │
@@ -108,7 +108,7 @@ La decisión arquitectónica central de *Wizard Survival* es una **separación e
 
 En un juego de supervivencia con **80 a 300 enemigos simultáneos** y 4 jugadores disparando hechizos a ~2 Hz cada uno, el servidor nunca procesa datos visuales. La matemática de hitboxes opera sobre vectores 3D puros y consultas espaciales, inmune a fluctuaciones de framerate o jitter de red del cliente.
 
-La capa de renderizado predictivo del cliente significa que **el jugador siempre ve su propio hechizo impactar de forma instantánea**, incluso en conexiones de alta latencia, mientras el servidor resuelve el daño de forma autoritativa y a prueba de exploits.
+La capa de renderizado predictivo del cliente significa que **el jugador siempre ve su propio hechizo impactar de forma instantánea**, incluso en conexiones de alta latencia, mientras el servidor calcula los impactos y el daño.
 
 ### Presupuesto de Rendimiento y Renderizado Adaptativo
 
@@ -436,7 +436,7 @@ Un desafío profesional recurrente en el desarrollo de Roblox es la distinción 
 
 | Métrica | Valor |
 |---|---|
-| **Visitas Únicas** | 1.200+ en la ventana de lanzamiento |
+| **Campañas Publicitarias Pagas** | 125.000+ impresiones · 3.200+ partidas (mar – nov 2026) |
 | **Canal de Marketing** | Campaña de miniaturas personalizadas — dirección de arte por `pickle_remolacha` |
 | **Presencia en Leaderboards** | Posicionamiento activo en tablas de clasificación globales por conteo de oleadas |
 | **Plataforma** | Roblox (PC + Móvil) |
@@ -456,8 +456,6 @@ Un desafío profesional recurrente en el desarrollo de Roblox es la distinción 
 - [ ] **Nuevo Mapa: El Abismo** — entorno de cueva subterránea con diseño de nivel vertical y spawners en techo
 - [ ] **Roster de Jefes Expandido** — 3 nuevos arquetipos con patrones de mecánicas telegráficas únicas
 - [ ] **UI del Árbol de Evolución de Magias** — grimorio visual mostrando caminos de combinación completos
-- [ ] **Lobby Completo de 4 Jugadores** — expansión de cooperativo de 2 a 4 jugadores
-
 #### Mediano Plazo (v2.0)
 
 - [ ] **Modo Raids** — runs de desafío de alta dificultad diseñados para escuadrones coordinados

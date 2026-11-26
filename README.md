@@ -12,7 +12,7 @@
 [![Engine](https://img.shields.io/badge/Engine-Roblox%20Studio-red?style=for-the-badge&logo=roblox)](https://create.roblox.com)
 [![Language](https://img.shields.io/badge/Language-Luau-orange?style=for-the-badge)](https://luau-lang.org)
 [![Status](https://img.shields.io/badge/Status-Active%20Production-brightgreen?style=for-the-badge)](https://www.roblox.com)
-[![Visits](https://img.shields.io/badge/Visits-1.2K%2B-blue?style=for-the-badge)](https://www.roblox.com)
+[![Plays from ads](https://img.shields.io/badge/Plays%20from%20ads-3.2K%2B-blue?style=for-the-badge)](https://www.roblox.com)
 [![Platform](https://img.shields.io/badge/Platform-PC%20%7C%20Mobile-lightgrey?style=for-the-badge)](https://www.roblox.com)
 
 <br/><br/>
@@ -74,7 +74,7 @@ The design goal is a **non-linear power curve**: players feel exponential progre
 
 ### Spell Lifecycle: Authority & Rendering Separation
 
-The core architectural decision of *Wizard Survival* is a **strict separation of authority**. Every aspect of a spell's execution is divided across two domains to eliminate lag exploitation, prevent desynchronization, and maintain fairness across all connection qualities.
+The core architectural decision of *Wizard Survival* is a **strict separation of authority**. Every aspect of a spell's execution is divided across two domains to keep gameplay responsive and consistent across connection qualities.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -86,7 +86,7 @@ The core architectural decision of *Wizard Survival* is a **strict separation of
 │    (mouse click / key)     │                                                │
 │         │                  │                                                │
 │ 2. Immediate VFX spawn     │ 3. RemoteEvent received                        │
-│    Mesh + particle trail   │    Spell type, origin, direction validated     │
+│    Mesh + particle trail   │    Spell data processed on the server          │
 │    (predictive, cosmetic)  │         │                                      │
 │         │                  │ 4. Hitbox computation                          │
 │         │                  │    Spatial algebra + vector math               │
@@ -94,7 +94,7 @@ The core architectural decision of *Wizard Survival* is a **strict separation of
 │         │                  │         │                                      │
 │         │                  │ 5. Damage application                          │
 │         │                  │    Humanoid:TakeDamage()                       │
-│         │                  │    Cooldown enforcement + anti-exploit         │
+│         │                  │    Cooldown enforcement                        │
 │         │                  │         │                                      │
 │ 7. Visual impact VFX  ◄────┼─── 6. Hit results dispatched via              │
 │    Numbers, screenshake,   │        ReplicatedStorage signal                │
@@ -106,7 +106,7 @@ The core architectural decision of *Wizard Survival* is a **strict separation of
 
 In a horde-survival game with **80–300 simultaneous enemies** and 4 concurrent players each firing spells at ~2 Hz, the server never processes visual data. Hitbox math runs against pure 3D vectors and spatial queries, making it immune to client frame rate fluctuations or network jitter.
 
-The client's predictive rendering layer means **the player always sees their own spell land instantly**, even on high-latency connections, while the server authoritatively resolves damage without lag exploits.
+The client's predictive rendering layer means **the player always sees their own spell land instantly**, even on high-latency connections, while the server computes hit detection and damage.
 
 ### Adaptive Rendering & Performance Budget
 
@@ -429,7 +429,7 @@ A recurring challenge in Roblox development is the distinction between **raw ass
 
 | Metric | Value |
 |---|---|
-| **Unique Visits** | 1,200+ at launch window |
+| **Paid Ad Campaigns** | 125,000+ impressions · 3,200+ plays (Mar – Nov 2026) |
 | **Marketing Channel** | Custom thumbnail campaign — art by `pickle_remolacha` |
 | **Leaderboard Presence** | Active placement in competitive global wave-count boards |
 | **Platform** | Roblox (PC + Mobile) |
@@ -449,8 +449,6 @@ A recurring challenge in Roblox development is the distinction between **raw ass
 - [ ] **New Map: El Abismo** — underground cave environment, vertical spawners
 - [ ] **Expanded Boss Roster** — 3 new archetypes with unique telegraphed mechanics
 - [ ] **Spell Evolution Tree UI** — visual grimoire showing full combination paths
-- [ ] **4-Player Full Lobby** — expand from 2-player to 4-player squad co-op
-
 #### Mid-Term (v2.0)
 
 - [ ] **Raids Mode** — high-difficulty challenge runs designed for coordinated squads
